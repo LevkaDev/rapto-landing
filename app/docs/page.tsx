@@ -511,14 +511,14 @@ export default function DocsPage() {
                 Right-click an app icon in the bar to get a submenu with the app&apos;s name. <strong>Always Ignore</strong> keeps Rapto away from that app&apos;s windows, and <strong>Pause Shortcuts</strong> turns off Rapto&apos;s shortcuts while the app is in front. Both take effect right away. The same submenu for the app in front is in the menu bar icon under Quick Actions.
               </p>
 
-              <h3 className="font-display text-xl font-semibold mb-3">MacBooks with a Notch</h3>
+              <h3 className="font-display text-xl font-semibold mb-3">Notched Screens &amp; Auto-Hide</h3>
               <p className="text-[var(--foreground-muted)] mb-3">
                 On a screen with a notch, the bar stays hidden. Point at the notch and it drops down below it. Move away and it hides again. It also shows for a moment when you switch desktops. On a new setup, a brief upward hint points to the hidden bar under the notch and disappears as soon as you reveal it. Choose how it appears with <strong>Show Desktops Bar</strong> in Settings → General → Menu Bar:
               </p>
               <ul className="space-y-2 text-[var(--foreground-muted)] mb-6">
                 <li>• <strong>Always On</strong> — Always shown. On screens with a notch it sits just below the menu bar</li>
-                <li>• <strong>Auto-Hide</strong> — Hidden on every screen until you point at the middle of the menu bar or the notch</li>
-                <li>• <strong>Notched Screens</strong> (the default) — Hidden on screens with a notch until you point at the notch, always shown on other screens</li>
+                <li>• <strong>Auto-Hide</strong> — Shows a compact current-desktop badge in the menu bar (or uses the notch); point at the open menu bar space or the notch to reveal the full bar below</li>
+                <li>• <strong>Automatic</strong> (the default) — Sits in the menu bar when there is room, and automatically switches to Auto-Hide below it on notched screens or whenever space gets tight</li>
               </ul>
 
               <h3 className="font-display text-xl font-semibold mb-3">Multiple Monitors</h3>
@@ -933,7 +933,7 @@ export default function DocsPage() {
               <ul className="space-y-2 text-[var(--foreground-muted)] mb-6">
                 <li>• <strong>Launch at Login</strong> — Start Rapto automatically when you log in</li>
                 <li>• <strong>Desktops Bar</strong> — Show your desktops and their apps in the menu bar</li>
-                <li>• <strong>Show Desktops Bar</strong> — Always On, Auto-Hide or Notched Screens (see <a href="#desktops-bar" style={{ color: ACCENT }}>Desktops Bar</a>)</li>
+                <li>• <strong>Show Desktops Bar</strong> — Always On, Auto-Hide or Automatic (see <a href="#desktops-bar" style={{ color: ACCENT }}>Desktops Bar</a>)</li>
                 <li>• <strong>Menu Bar Icon</strong> — Show the Rapto icon in the menu bar alongside the Desktops Bar (on by default for new installations). Click it to switch modes, choose layouts, open Window Flow, or choose <strong>Pause Rapto / Resume Rapto</strong> to temporarily suspend window management without losing your layouts</li>
                 <li>• <strong>Go With Moved Window</strong> — Go to the desktop you move a window to, by dragging or with a shortcut. Hold Option while dragging to do the opposite</li>
                 <li>• <strong>Settings File</strong> — <strong>Export…</strong> saves your settings, shortcuts, layouts and workspaces to one file. <strong>Import…</strong> loads them back, on this Mac or another one, and restarts Rapto. Your current settings are kept as a backup, which <strong>Show Backups</strong> opens. On another Mac, choose a layout for each desktop after the import</li>
@@ -1050,7 +1050,7 @@ export default function DocsPage() {
                 <div className="card p-5">
                   <h4 className="font-display font-semibold mb-2">The Desktops Bar doesn&apos;t appear</h4>
                   <p className="text-[var(--foreground-muted)] text-sm">
-                    Check that it&apos;s on in Settings → General → Menu Bar and that &quot;Displays have separate Spaces&quot; is on in System Settings → Desktop &amp; Dock. On a MacBook with a notch, point at the notch, or set Show Desktops Bar to Always On.
+                    Check that it&apos;s on in Settings → General → Menu Bar and that &quot;Displays have separate Spaces&quot; is on in System Settings → Desktop &amp; Dock. On a MacBook with a notch, point at the notch to reveal it. On other displays in Auto-Hide or when Automatic hides it to avoid menu bar overlap, point at the desktop badge or open menu bar space — or set Show Desktops Bar to Always On.
                   </p>
                 </div>
 

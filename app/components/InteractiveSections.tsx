@@ -453,7 +453,7 @@ function DesktopsBar() {
     {
       icon: Monitor,
       title: "One bar per display",
-      text: "Every monitor gets its own menu bar pill, with Always On, Auto-Hide, and Notched Screens options.",
+      text: "Every monitor gets its own menu bar pill, with Always On, Auto-Hide, and Automatic options.",
     },
   ];
 

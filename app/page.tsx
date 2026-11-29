@@ -308,7 +308,7 @@ const SECONDARY_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "How does the Desktops Bar work on a MacBook with a notch, or with multiple monitors?",
-    a: "On notched MacBooks the bar stays tucked away and drops smoothly below the notch when you point at it (configurable between Always On, Auto-Hide, and Notched Screens in Settings → General → Menu Bar). With multiple monitors, each display gets its own bar for its own Spaces when “Displays have separate Spaces” is enabled in macOS System Settings.",
+    a: "On notched MacBooks — and whenever menu bar space gets tight on non-notched displays — the bar stays tucked away and drops smoothly below the menu bar when you point at the notch or the compact desktop badge (configurable between Always On, Auto-Hide, and Automatic in Settings → General → Menu Bar). With multiple monitors, each display gets its own bar for its own Spaces when “Displays have separate Spaces” is enabled in macOS System Settings.",
   },
   {
     q: "Why did my desktops change their order?",

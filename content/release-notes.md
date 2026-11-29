@@ -1,6 +1,6 @@
 # Release Notes
 
-## Version 6.5
+## Version 6.6
 
 ### New
 - 
@@ -10,6 +10,19 @@
 
 ### Fixes
 - 
+
+---
+
+## Version 6.5
+
+### Improvements
+- Improved window moving between desktops from the Desktops Bar and by shortcut, with better reliability for Electron apps, custom title bars, and apps that start with a loading screen.
+- The Desktops Bar no longer blocks app menus or menu bar icons when space gets tight: Auto-Hide now shows a desktop badge in the menu bar and reveals the full bar below when you point at the empty menu bar space, and Automatic mode switches to Auto-Hide automatically whenever the bar would touch menus or status icons.
+
+### Fixes
+- Moving a window away from an Auto-tiling desktop via the Desktops Bar no longer rearranges or resizes windows on the destination desktop.
+- Slow-starting apps (such as Warp) are now placed into a Manual slot automatically once they finish launching, without needing to click them first.
+- Changing display resolution now automatically adjusts layouts and snapped windows on other desktops as soon as you switch to them, without needing to run Restore Layout manually.
 
 ---
 
