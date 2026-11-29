@@ -1,6 +1,6 @@
 # Release Notes
 
-## Version 6.6
+## Version 6.7
 
 ### New
 - 
@@ -10,6 +10,16 @@
 
 ### Fixes
 - 
+
+---
+
+## Version 6.6
+
+### Improvements
+- Moving windows between desktops is now faster and more reliable: Rapto remembers each app across restarts and updates, learns automatically as you move windows normally, and shows a brief hint if an unusual app needs one quick drag to learn.
+
+### Fixes
+- The active-window highlight now waits until newly opened apps settle into their slot, so it no longer lingers in the wrong place for slow-starting apps like Warp.
 
 ---
 
