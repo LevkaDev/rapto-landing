@@ -1,6 +1,6 @@
 # Release Notes
 
-## Version 6.7
+## Version 6.8
 
 ### New
 - 
@@ -10,6 +10,13 @@
 
 ### Fixes
 - 
+
+---
+
+## Version 6.7
+
+### Improvements
+- Further polish to desktop moves: faster response and a cleaner, smoother experience overall.
 
 ---
 
