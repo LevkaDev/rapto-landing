@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { HomebrewCommand } from "../components/HomebrewCommand";
 import DocsSearch from "./DocsSearch";
 import {
   ArrowLeft,
@@ -260,11 +261,18 @@ export default function DocsPage() {
             {/* Getting Started */}
             <Section id="getting-started" title="Getting Started" icon={PlayCircle}>
               <h3 className="font-display text-xl font-semibold mb-3">Installation</h3>
-              <ol className="list-decimal list-inside space-y-2 text-[var(--foreground-muted)] mb-6">
-                <li>Download Rapto from the website and open the DMG file</li>
+              <ol className="list-decimal list-inside space-y-2 text-[var(--foreground-muted)] mb-5">
+                <li>Download Rapto from the website or{" "}
+                  <a href="https://github.com/LevkaDev/Rapto/releases/latest" target="_blank" rel="noopener noreferrer" style={{ color: ACCENT }}>GitHub Releases</a>{" "}
+                  and open the DMG file
+                </li>
                 <li>Drag Rapto to your Applications folder</li>
                 <li>Launch Rapto — it will appear in your menu bar</li>
               </ol>
+              <div className="mb-6">
+                <p className="text-sm text-[var(--foreground-muted)] mb-2">Or install with Homebrew:</p>
+                <HomebrewCommand location="docs" className="items-start" />
+              </div>
               <p className="text-[var(--foreground-muted)] mb-6">
                 Rapto is free and open source under the GNU General Public License v3.0 or later. The code is on GitHub at{" "}
                 <a href="https://github.com/LevkaDev/Rapto" target="_blank" rel="noopener noreferrer" style={{ color: ACCENT }}>github.com/LevkaDev/Rapto</a>, and contributions are welcome.

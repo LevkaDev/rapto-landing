@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { HeroPlayground } from "./HeroPlayground";
 import { CursorGlow, GitHubMark, Navigation, SiteFooter } from "./components/SiteChrome";
+import { HomebrewCommand } from "./components/HomebrewCommand";
 import { GITHUB_REPO_URL } from "@/lib/links";
 import { FaqAccordionList } from "./components/FaqExpandAll";
 import {
@@ -94,6 +95,11 @@ function Hero() {
             <GitHubMark className="w-4 h-4" />
             View on GitHub
           </a>
+        </div>
+
+        {/* Homebrew install command */}
+        <div className="flex justify-center mb-4">
+          <HomebrewCommand location="hero" />
         </div>
 
         {/* Compact Trust & Requirements Strip */}
@@ -443,7 +449,7 @@ function DownloadSection() {
         </h2>
 
         <p className="text-base sm:text-lg text-[var(--foreground-muted)] mb-8 max-w-xl mx-auto">
-          Download the notarized DMG and put every window in its place in under a minute.
+          Download the notarized DMG or install via Homebrew and put every window in its place in under a minute.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3.5">
@@ -461,6 +467,10 @@ function DownloadSection() {
             <GitHubMark className="w-5 h-5" />
             Source on GitHub
           </a>
+        </div>
+
+        <div className="flex justify-center mt-5">
+          <HomebrewCommand location="download-section" />
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-8 text-xs sm:text-sm text-[var(--foreground-muted)]">

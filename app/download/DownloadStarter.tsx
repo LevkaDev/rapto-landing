@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Download, ShieldCheck } from "lucide-react";
 import { GitHubMark } from "../components/SiteChrome";
-import { GITHUB_REPO_URL } from "@/lib/links";
+import { HomebrewCommand } from "../components/HomebrewCommand";
+import { GITHUB_RELEASES_URL, GITHUB_REPO_URL } from "@/lib/links";
 
 const ACCENT = "#BFFF00";
 // Site download buttons must link to /download, not to the DMG, so analytics counts each download as a pageview
@@ -64,6 +65,10 @@ export default function DownloadStarter() {
           ))}
         </ol>
 
+        <div className="mb-8 flex justify-center">
+          <HomebrewCommand location="download-page" label="Or install with Homebrew" />
+        </div>
+
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-[var(--foreground-muted)] mb-8">
           <span className="inline-flex items-center gap-1.5 text-[var(--foreground)]/90">
             <ShieldCheck aria-hidden="true" className="w-4 h-4" style={{ color: ACCENT }} />
@@ -87,6 +92,14 @@ export default function DownloadStarter() {
           >
             <GitHubMark className="w-4 h-4" />
             Source on GitHub
+          </a>
+          <a
+            href={GITHUB_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors"
+          >
+            GitHub Releases
           </a>
           <a
             href={DMG_URL}

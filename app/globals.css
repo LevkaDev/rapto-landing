@@ -82,6 +82,44 @@
   --font-body: var(--font-body);
 }
 
+/* ============================================
+   HOMEBREW COPY BUTTON & LIVE-REGION FEEDBACK
+   ============================================ */
+.homebrew-copy-btn .homebrew-icon-check {
+  display: none;
+}
+
+.homebrew-copy-btn[data-copied] .homebrew-icon-copy {
+  display: none;
+}
+
+.homebrew-copy-btn[data-copied] .homebrew-icon-check {
+  display: block;
+}
+
+.homebrew-copy-tip {
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.homebrew-copy-btn[data-copied] + .homebrew-copy-tip,
+.homebrew-copy-btn[data-failed] + .homebrew-copy-tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.homebrew-copy-btn[data-failed] + .homebrew-copy-tip {
+  color: var(--coral);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homebrew-copy-tip {
+    transform: none;
+    transition: opacity 0.12s ease;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
