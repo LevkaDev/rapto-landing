@@ -823,12 +823,12 @@ export default function DocsPage() {
                     Place multiple windows in the same zone. They stack on top of each other, and you can cycle through them with a keyboard shortcut. Great for keeping related windows together. Groups work in every mode. In Manual mode, place windows in one slot. In Drag to Snap, drop a window into a zone that already has one. In Auto Tiling, windows beyond the maximum join the slot of their app, or the last slot.
                   </p>
                   <p className="text-[var(--foreground-muted)] mb-2">
-                    A zone with stacked windows shows a group badge in its corner, with one icon for each window.
+                    A zone with stacked windows shows a floating group badge with one icon for each window — horizontally in a top corner or vertically along the left or right edge (configure <strong>Indicator Orientation</strong> and <strong>Indicator Position</strong> in Settings → Behavior).
                   </p>
                   <ul className="space-y-1 text-[var(--foreground-muted)]">
                     <li>• <strong>Click an icon</strong> to switch straight to that window. Icons stay in place and the active one is highlighted.</li>
                     <li>• <strong>Scroll over the badge</strong> to move through the windows: up goes to the window on the left, down to the one on the right. Turn this off with <strong>Scroll to Cycle</strong> in Settings → Behavior.</li>
-                    <li>• <strong>Drag the badge aside</strong> if it covers buttons in your window. It slides back to its corner a couple of seconds after you move the pointer away.</li>
+                    <li>• <strong>Drag the badge aside</strong> if it covers buttons in your window. It slides back to its spot a couple of seconds after you move the pointer away.</li>
                     <li>• To hide all badges at once, use the <strong>Toggle Group Indicators</strong> shortcut in Settings → Shortcuts.</li>
                   </ul>
                 </div>
@@ -963,7 +963,7 @@ export default function DocsPage() {
               <h3 className="font-display text-xl font-semibold mb-4">Behavior</h3>
               <ul className="space-y-2 text-[var(--foreground-muted)] mb-6">
                 <li>• <strong>Dragging Windows</strong> — What a plain drag onto another slot does: move and group (hold Control to swap), swap (hold Shift to move and group), or nothing without a key</li>
-                <li>• <strong>Window Grouping</strong> — Turn groups on or off, group windows of the same app automatically, Scroll to Cycle, and the size and corner of the group badge</li>
+                <li>• <strong>Window Grouping</strong> — Turn groups on or off, group windows of the same app automatically, Scroll to Cycle, and the size, orientation (horizontal or vertical), and side of the group badge</li>
                 <li>• <strong>Focus Mode</strong> — Enable/disable the focus window feature</li>
                 <li>• <strong>Focus Area</strong> — Full screen, or a custom Focus Zone that you set in the overlay</li>
                 <li>• <strong>Double-click Activation</strong> — Hold a modifier key (Option by default) and double-click a window to focus it. The key can be changed</li>
@@ -975,6 +975,7 @@ export default function DocsPage() {
 
               <h3 className="font-display text-xl font-semibold mb-4">Appearance</h3>
               <ul className="space-y-2 text-[var(--foreground-muted)] mb-6">
+                <li>• <strong>Visual Style</strong> — Choose between <strong>macOS</strong> (default, native Liquid Glass across Settings, snap zones, and floating panels) and <strong>Neumorphic</strong> (Rapto&apos;s sculpted matte look across the whole app)</li>
                 <li>• <strong>Theme</strong> — System, Light or Dark for the Settings window. System follows your Mac</li>
                 <li>• <strong>Desktops Bar Style</strong> — Dark, Glass or Plain (see <a href="#desktops-bar" style={{ color: ACCENT }}>Desktops Bar</a>)</li>
                 <li>• <strong>Highlight Active Window</strong> — Show a colored border around the focused window. The border hides while you resize a window and comes back when you let go</li>
