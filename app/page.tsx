@@ -187,7 +187,7 @@ function WhyRapto() {
       points: [
         "Works natively with real macOS Spaces and Mission Control — no disabling SIP or fighting macOS.",
         "Set any Space or display to None whenever you want free-floating windows.",
-        "Guided setup with a Smart App Scanner, searchable Settings (⌘F), Vim preset, Raycast, and AppleScript.",
+        "Guided setup with a Smart App Scanner, searchable Settings (⌘F), Vim preset, built-in rapto CLI & rapto:// links, Raycast, and AppleScript.",
       ],
     },
   ];
@@ -333,8 +333,8 @@ const SECONDARY_FAQS: Array<{ q: string; a: string }> = [
     a: "Right-click any app icon in the Desktops Bar (or open Quick Actions from the menu bar icon) to choose “Always Ignore” or “Pause Shortcuts” immediately. You can also manage Ignored Apps and Passthrough Apps together in Settings → Apps, or use the Smart App Scanner in Settings → Guide.",
   },
   {
-    q: "Does Rapto support Vim shortcuts, Raycast, or AppleScript?",
-    a: "Yes. Settings → Shortcuts includes a built-in Vim-style shortcut preset (and ⌘F searches across every Settings tab), plus a free official Raycast extension in the Raycast Store and AppleScript commands for custom macOS automation.",
+    q: "Does Rapto have a CLI, URL scheme, Vim shortcuts, or Raycast support?",
+    a: "Yes. Rapto includes a built-in rapto CLI and rapto:// links for Terminal, scripts, AI coding agents, Apple Shortcuts, Stream Deck, and BetterTouchTool (install in one click from Settings → General, or automatically via Homebrew), plus a Vim-style shortcut preset, a free official Raycast extension, and AppleScript commands.",
   },
   {
     q: "How do I report a bug?",

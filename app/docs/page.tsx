@@ -31,6 +31,7 @@ import {
   Search,
   Sparkles,
   Briefcase,
+  Terminal,
 } from "lucide-react";
 
 const ACCENT = "#BFFF00";
@@ -120,6 +121,7 @@ function TableOfContents() {
     { id: "keyboard", title: "Keyboard Shortcuts", icon: Keyboard },
     { id: "templates", title: "Layout Templates", icon: Grid3X3 },
     { id: "features", title: "Features", icon: LayoutGrid },
+    { id: "cli", title: "CLI & Automation", icon: Terminal },
     { id: "settings", title: "Settings", icon: Settings },
     { id: "troubleshooting", title: "Troubleshooting", icon: ShieldCheck },
   ];
@@ -921,6 +923,77 @@ export default function DocsPage() {
               </div>
             </Section>
 
+            {/* CLI & Automation */}
+            <Section id="cli" title="CLI & Automation" icon={Terminal}>
+              <p className="text-[var(--foreground-muted)] mb-6">
+                Control Rapto directly from Terminal, shell scripts, AI coding agents (Claude Code, Codex, Antigravity, Cursor), Apple Shortcuts, Stream Deck, BetterTouchTool, Alfred, or skhd — with no extra Automation permission prompts and without leaving Rapto&apos;s native interface.
+              </p>
+
+              <h3 className="font-display text-xl font-semibold mb-3">Install the <code className="text-[var(--accent)]">rapto</code> Command</h3>
+              <ul className="space-y-2 text-[var(--foreground-muted)] mb-6">
+                <li>• <strong>Homebrew:</strong> Installing with <code className="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-xs text-[var(--foreground)]">brew install --cask levkadev/tap/rapto</code> links the <code className="text-[var(--foreground)]">rapto</code> command automatically.</li>
+                <li>• <strong>DMG / Sparkle updates:</strong> Open <strong>Settings → General → Command Line Tool</strong> and click <strong>Install…</strong> (or <strong>Uninstall</strong> anytime). The tool lives inside <code className="text-[var(--foreground)]">Rapto.app</code>, so it updates automatically with every new release.</li>
+              </ul>
+
+              <h3 className="font-display text-xl font-semibold mb-3">Common CLI Commands</h3>
+              <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-5 mb-6 overflow-x-auto">
+                <pre className="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] font-mono"><code>{`# Inspect displays, desktops, open windows, and active slots (add --json for scripts)
+rapto status [--json]
+rapto doctor [--json]
+rapto windows [--json]
+rapto slots [--json]
+rapto layouts [--json]
+rapto workspaces [--json]
+
+# Switch desktops and move or focus any app by name (even on another desktop)
+rapto space <number|next|prev>
+rapto move-to-space 4 --app Slack --stay        # or --follow, or --window <id>
+rapto focus --app Spotify                       # or window-id, left/right/up/down, slot 1-9
+
+# Modes, layouts, workspaces, and numbered slots (Manual, Auto Tiling, Drag to Snap)
+rapto mode <manual|auto|snap|off|cycle>
+rapto layout <name|id|restore>
+rapto workspace <name|id>
+rapto move slot 2 --app Slack                   # or move <left|right|up|down>
+rapto swap slot 1 3                             # or swap slot 1 [--app Terminal], or <dir>
+rapto group <next|prev>
+
+# Window & app controls
+rapto float
+rapto focus-mode
+rapto flow
+rapto overlay
+rapto indicators
+rapto pause [--toggle]
+rapto resume
+
+# Settings & dotfiles (Git-friendly JSON backup)
+rapto config export [path]
+rapto config import <path>`}</code></pre>
+              </div>
+
+              <h3 className="font-display text-xl font-semibold mb-3"><code className="text-[var(--accent)]">rapto://</code> Links</h3>
+              <p className="text-[var(--foreground-muted)] mb-4">
+                Every control command also works as a <code className="text-[var(--foreground)]">rapto://</code> URL for Apple Shortcuts, Stream Deck, BetterTouchTool, and Alfred:
+              </p>
+              <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-5 mb-4 overflow-x-auto">
+                <pre className="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] font-mono"><code>{`rapto://mode/auto
+rapto://layout/restore
+rapto://workspace/Work
+rapto://space/2
+rapto://move-to-space/4?app=Slack&follow=false
+rapto://move/slot/2?app=Slack
+rapto://swap/slot/1/3
+rapto://focus?app=Spotify
+rapto://float
+rapto://flow
+rapto://pause?toggle=1`}</code></pre>
+              </div>
+              <p className="text-sm text-[var(--foreground-muted)]">
+                For safety, importing or exporting settings files is only available from the command line (<code className="text-[var(--foreground)]">rapto config export / import</code>) and is blocked from external <code className="text-[var(--foreground)]">rapto://</code> links. Existing AppleScript commands and the official Raycast extension continue to work unchanged.
+              </p>
+            </Section>
+
             {/* Settings */}
             <Section id="settings" title="Settings" icon={Settings}>
               <p className="text-[var(--foreground-muted)] mb-6">
@@ -945,6 +1018,7 @@ export default function DocsPage() {
                 <li>• <strong>Menu Bar Icon</strong> — Show the Rapto icon in the menu bar alongside the Desktops Bar (on by default for new installations). Click it to switch modes, choose layouts, open Window Flow, or choose <strong>Pause Rapto / Resume Rapto</strong> to temporarily suspend window management without losing your layouts</li>
                 <li>• <strong>Go With Moved Window</strong> — Go to the desktop you move a window to, by dragging or with a shortcut. Hold Option while dragging to do the opposite</li>
                 <li>• <strong>Settings File</strong> — <strong>Export…</strong> saves your settings, shortcuts, layouts and workspaces to one file. <strong>Import…</strong> loads them back, on this Mac or another one, and restarts Rapto. Your current settings are kept as a backup, which <strong>Show Backups</strong> opens. On another Mac, choose a layout for each desktop after the import</li>
+                <li>• <strong>Command Line Tool</strong> — Install or remove the <code className="text-[var(--foreground)]">rapto</code> command-line tool in one click so you can control Rapto from Terminal, scripts, and AI coding agents. Homebrew installs link <code className="text-[var(--foreground)]">rapto</code> automatically, and updates stay in sync with the app</li>
               </ul>
 
               <h3 className="font-display text-xl font-semibold mb-4">Apps</h3>
