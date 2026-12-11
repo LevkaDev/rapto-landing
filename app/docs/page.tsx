@@ -342,6 +342,7 @@ export default function DocsPage() {
                 <li>Open <strong>System Settings → Desktop &amp; Dock</strong></li>
                 <li>Scroll down to the <strong>Mission Control</strong> section</li>
                 <li>Turn off <strong>Automatically rearrange Spaces based on most recent use</strong></li>
+                <li>Keep <strong>Displays have separate Spaces</strong> turned on (it&apos;s on by default in macOS; if it was turned off, log out and back in after re-enabling it so the Desktops Bar appears)</li>
               </ol>
               <InfoBox type="tip">
                 Rapto never changes macOS system settings for you. Turning this off keeps desktops 1, 2, 3… in a predictable order while you switch or move windows between them.
@@ -453,7 +454,7 @@ export default function DocsPage() {
               </p>
 
               <InfoBox type="info">
-                The Desktops Bar works on macOS 26 and later. It needs &quot;Displays have separate Spaces&quot; to be on in System Settings → Desktop &amp; Dock.
+                The Desktops Bar works on macOS 26 and later. It needs <strong>Displays have separate Spaces</strong> to be on in <strong>System Settings → Desktop &amp; Dock → Mission Control</strong> (even on a single display). It is on by default in macOS; if it was turned off, log out and back in after re-enabling it.
               </InfoBox>
 
               <h3 className="font-display text-xl font-semibold mb-3 mt-8">Switching Desktops</h3>
@@ -1132,9 +1133,11 @@ rapto://pause?toggle=1`}</code></pre>
 
                 <div className="card p-5">
                   <h4 className="font-display font-semibold mb-2">The Desktops Bar doesn&apos;t appear</h4>
-                  <p className="text-[var(--foreground-muted)] text-sm">
-                    Check that it&apos;s on in Settings → General → Menu Bar and that &quot;Displays have separate Spaces&quot; is on in System Settings → Desktop &amp; Dock. On a MacBook with a notch, point at the notch to reveal it. On other displays in Auto-Hide or when Automatic hides it to avoid menu bar overlap, point at the desktop badge or open menu bar space — or set Show Desktops Bar to Always On.
-                  </p>
+                  <ul className="space-y-1.5 text-[var(--foreground-muted)] text-sm">
+                    <li>• Check that <strong>Show Desktops Bar</strong> is turned on in <strong>Settings → General → Menu Bar</strong>.</li>
+                    <li>• Check that <strong>Displays have separate Spaces</strong> is on in <strong>System Settings → Desktop &amp; Dock → Mission Control</strong> (needed even on a single display, and stored per macOS user account). If you turn it back on, log out and log back in for macOS to apply the change.</li>
+                    <li>• On a MacBook with a notch, point at the notch to reveal it. On other displays in <strong>Auto-Hide</strong> (or when <strong>Automatic</strong> tucks it away to avoid overlapping menu bar icons), point at the compact desktop badge or open menu bar space — or switch to <strong>Always On</strong>.</li>
+                  </ul>
                 </div>
 
                 <div className="card p-5">
