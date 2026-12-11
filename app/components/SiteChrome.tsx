@@ -22,6 +22,7 @@ const navLinks = [
   { href: "/#modes", sectionId: "modes", label: "Modes" },
   { href: "/#window-flow", sectionId: "window-flow", label: "Window Flow" },
   { href: "/#features", sectionId: "features", label: "Features" },
+  { href: "/compare", sectionId: null, label: "Compare" },
   { href: "/docs", sectionId: null, label: "Docs" },
   { href: "/changelog", sectionId: null, label: "Changelog" },
   { href: "/#faq", sectionId: "faq", label: "FAQ" },
@@ -91,6 +92,9 @@ export function Navigation({ showMotionToggle = false }: { showMotionToggle?: bo
 
   const isLinkActive = (link: (typeof navLinks)[number]) => {
     if (link.sectionId) return isHome && activeSection === link.sectionId;
+    if (link.href === "/compare") {
+      return pathname === "/compare" || pathname.startsWith("/vs/");
+    }
     return pathname === link.href;
   };
 
@@ -262,6 +266,12 @@ export function SiteFooter() {
             className="min-h-9 px-1 inline-flex items-center text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors"
           >
             Features
+          </Link>
+          <Link
+            href="/compare"
+            className="min-h-9 px-1 inline-flex items-center text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors"
+          >
+            Compare
           </Link>
           <Link
             href="/#faq"

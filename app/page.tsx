@@ -237,6 +237,36 @@ function WhyRapto() {
             );
           })}
         </div>
+
+        {/* Focused competitor comparisons strip */}
+        <div className="mt-6 card px-5 py-5 sm:px-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-white/12">
+          <div>
+            <div className="font-display font-semibold text-base text-[var(--foreground)]">
+              Switching from another window manager?
+            </div>
+            <p className="text-sm text-[var(--foreground-muted)] mt-0.5">
+              See honest side-by-side comparisons with the tools Mac users ask about most.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/vs/aerospace" className="tag">
+              vs AeroSpace
+            </Link>
+            <Link href="/vs/yabai" className="tag">
+              vs yabai
+            </Link>
+            <Link href="/vs/rectangle" className="tag">
+              vs Rectangle
+            </Link>
+            <Link
+              href="/compare"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium text-[var(--accent)] hover:bg-[var(--accent-subtle)] transition-colors"
+            >
+              <span>Full comparison</span>
+              <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
