@@ -9,24 +9,24 @@ const MAX_RESULTS = 8;
 type Entry = {
   element: HTMLElement;
   section: string;
-  heading: boolean;
+  kind: "heading" | "text" | "example";
   text: string;
   lower: string;
 };
 
-// Every heading, paragraph and list item inside a docs section is one searchable entry
+// Each command has its own target. Inline code stays part of the surrounding prose.
 function buildIndex(): Entry[] {
   const entries: Entry[] = [];
   document.querySelectorAll<HTMLElement>("main section[id]").forEach((section) => {
     const sectionTitle = section.querySelector("h2")?.textContent?.trim() ?? "";
-    section.querySelectorAll<HTMLElement>("h2, h3, h4, p, li").forEach((element) => {
-      if (element.querySelector("p, li")) return;
+    section.querySelectorAll<HTMLElement>("h2, h3, h4, p, li, pre > code").forEach((element) => {
+      if (element.querySelector("p, li, pre")) return;
       const text = (element.textContent ?? "").replace(/\s+/g, " ").trim();
       if (!text) return;
       entries.push({
         element,
         section: sectionTitle,
-        heading: /^H[234]$/.test(element.tagName),
+        kind: element.tagName === "CODE" ? "example" : /^H[234]$/.test(element.tagName) ? "heading" : "text",
         text,
         lower: text.toLowerCase(),
       });
@@ -78,10 +78,17 @@ export default function DocsSearch() {
 
   const results = useMemo(() => {
     if (!words.length) return [];
+    // Keep broad searches like "rapto" useful while surfacing a specific command first.
+    const phrase = words.join(" ");
+    const priority = (entry: Entry) => {
+      if (entry.kind === "heading") return 3;
+      if (entry.kind === "text") return 1;
+      return words.length > 1 && entry.lower.includes(phrase) ? 2 : 0;
+    };
     return index
       .filter((entry) => words.every((w) => entry.lower.includes(w) || entry.section.toLowerCase().includes(w)))
       .filter((entry) => words.some((w) => entry.lower.includes(w)))
-      .sort((a, b) => Number(b.heading) - Number(a.heading))
+      .sort((a, b) => priority(b) - priority(a))
       .slice(0, MAX_RESULTS);
   }, [index, words]);
 
@@ -216,8 +223,8 @@ export default function DocsSearch() {
                     {entry.section}
                   </span>
                   <span
-                    className={`block text-sm ${
-                      entry.heading ? "font-semibold text-[var(--foreground)]" : "text-[var(--foreground-muted)]"
+                    className={`block text-sm [overflow-wrap:anywhere] ${
+                      entry.kind === "heading" ? "font-semibold text-[var(--foreground)]" : "text-[var(--foreground-muted)]"
                     }`}
                   >
                     <Highlighted text={snippet(entry.text, words[0])} words={words} />

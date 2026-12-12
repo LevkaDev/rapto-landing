@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -44,7 +44,7 @@ function DocsNavigation() {
     <header>
       <nav aria-label="Documentation" className="fixed top-0 left-0 right-0 z-50 bg-[var(--background)]/90 backdrop-blur-xl border-b border-[var(--card-border)]">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 max-[360px]:gap-1">
             <Link href="/" className="flex items-center gap-3">
               <Image src="/app-icon.png" alt="" width={32} height={32} />
               <span className="font-display font-bold text-lg">Rapto</span>
@@ -181,6 +181,22 @@ function Section({
   );
 }
 
+// Keep the original line breaks for copying and give search a target for each command.
+function CommandExamples({ children }: { children: string }) {
+  return (
+    <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] text-xs sm:text-sm leading-relaxed text-[var(--foreground)] font-mono">
+      {children.split("\n").map((line, i) => (
+        <Fragment key={i}>
+          {i > 0 && "\n"}
+          {line && !line.startsWith("#") ? (
+            <code className="motion-reduce:[&.docs-search-hit]:text-[var(--accent)]">{line}</code>
+          ) : line}
+        </Fragment>
+      ))}
+    </pre>
+  );
+}
+
 // Info box component
 function InfoBox({ children, type = "info" }: { children: React.ReactNode; type?: "info" | "tip" | "warning" }) {
   const colors = {
@@ -259,7 +275,7 @@ export default function DocsPage() {
         <div className="flex gap-12">
           <TableOfContents />
 
-          <div className="flex-1 max-w-3xl">
+          <div className="flex-1 min-w-0 max-w-3xl">
             {/* Getting Started */}
             <Section id="getting-started" title="Getting Started" icon={PlayCircle}>
               <h3 className="font-display text-xl font-semibold mb-3">Installation</h3>
@@ -938,7 +954,7 @@ export default function DocsPage() {
 
               <h3 className="font-display text-xl font-semibold mb-3">Common CLI Commands</h3>
               <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-5 mb-6 overflow-x-auto">
-                <pre className="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] font-mono"><code>{`# Inspect displays, desktops, open windows, and active slots (add --json for scripts)
+                <CommandExamples>{`# Inspect displays, desktops, open windows, and active slots (add --json for scripts)
 rapto status [--json]
 rapto doctor [--json]
 rapto windows [--json]
@@ -970,7 +986,7 @@ rapto resume
 
 # Settings & dotfiles (Git-friendly JSON backup)
 rapto config export [path]
-rapto config import <path>`}</code></pre>
+rapto config import <path>`}</CommandExamples>
               </div>
 
               <h3 className="font-display text-xl font-semibold mb-3"><code className="text-[var(--accent)]">rapto://</code> Links</h3>
@@ -978,7 +994,7 @@ rapto config import <path>`}</code></pre>
                 Every control command also works as a <code className="text-[var(--foreground)]">rapto://</code> URL for Apple Shortcuts, Stream Deck, BetterTouchTool, and Alfred:
               </p>
               <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-5 mb-4 overflow-x-auto">
-                <pre className="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] font-mono"><code>{`rapto://mode/auto
+                <CommandExamples>{`rapto://mode/auto
 rapto://layout/restore
 rapto://workspace/Work
 rapto://space/2
@@ -988,7 +1004,7 @@ rapto://swap/slot/1/3
 rapto://focus?app=Spotify
 rapto://float
 rapto://flow
-rapto://pause?toggle=1`}</code></pre>
+rapto://pause?toggle=1`}</CommandExamples>
               </div>
               <p className="text-sm text-[var(--foreground-muted)]">
                 For safety, importing or exporting settings files is only available from the command line (<code className="text-[var(--foreground)]">rapto config export / import</code>) and is blocked from external <code className="text-[var(--foreground)]">rapto://</code> links. Existing AppleScript commands and the official Raycast extension continue to work unchanged.
@@ -1176,7 +1192,7 @@ rapto://pause?toggle=1`}</code></pre>
               © {new Date().getFullYear()} Rapto · GPL-3.0
             </span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 max-[360px]:gap-3">
             <Link href="/" className="text-sm text-[var(--foreground-muted)] hover:text-[var(--foreground)]">
               Home
             </Link>
