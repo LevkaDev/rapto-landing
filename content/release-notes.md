@@ -1,6 +1,6 @@
 # Release Notes
 
-## Version 6.10
+## Version 6.11
 
 ### New
 - 
@@ -10,6 +10,24 @@
 
 ### Fixes
 - 
+
+---
+
+## Version 6.10
+
+### Fixes
+- With separate desktops on each display, the CLI and Workspaces now switch desktops on the intended display even when the pointer is on another screen.
+- Windows with animations enabled now land in the right place more reliably when you swap them, apply a layout, or switch desktops.
+- Auto Tiling rearranges the windows left behind when you move one to another display. It also keeps your window sizes when you quickly switch desktops and back.
+- After dragging a divider, you can keep resizing windows with keyboard shortcuts without getting stuck at the previous width.
+- The Desktops Bar now appears on your primary display when “Displays have separate Spaces” is turned off.
+- Floating windows stay on their own display and return to their slot even after a quick restore from the Dock.
+- Windows in a group keep their order when you switch desktops and come back.
+- If you pause Rapto while dragging a divider, neighboring windows no longer overlap when you resume.
+- Opening a Workspace stops if you switch desktops. Closing it leaves unrelated windows of the same app alone.
+- Saving a layout keeps your latest edits. If Rapto can’t save it, the editor stays open so you can try again.
+- Rapto checks imported settings before replacing your setup and restores the Manual layout you chose for each desktop.
+- The command-line tool now confirms desktop switches and moves between desktops before reporting success.
 
 ---
 
