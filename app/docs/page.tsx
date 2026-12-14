@@ -4,6 +4,7 @@ import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { windowReopenFAQ } from "@/lib/faq";
 import { HomebrewCommand } from "../components/HomebrewCommand";
 import DocsSearch from "./DocsSearch";
 import {
@@ -514,7 +515,7 @@ export default function DocsPage() {
                 <li>• While you drag an icon, a hint under the bar says where the window will go and what holding <Shortcut keys={["⌥"]} /> does.</li>
               </ul>
               <p className="text-[var(--foreground-muted)] mb-6">
-                While a window is moving, the screen may briefly flash to the other desktop and back. That&apos;s how macOS moves windows between desktops.
+                You can now move a window to another desktop without leaving your current desktop. If macOS blocks a direct move, Rapto can use the previous method. You may briefly see the other desktop.
               </p>
 
               <h3 className="font-display text-xl font-semibold mb-3">Window Flow Button</h3>
@@ -1154,6 +1155,13 @@ rapto://pause?toggle=1`}</CommandExamples>
                     <li>• On multiple displays, if the bar only appears on your primary display, check that <strong>Displays have separate Spaces</strong> is on in <strong>System Settings → Desktop &amp; Dock → Mission Control</strong> (on by default in macOS; log out and back in if you change it).</li>
                     <li>• On a MacBook with a notch, point at the notch to reveal it. On other displays in <strong>Auto-Hide</strong> (or when <strong>Automatic</strong> tucks it away to avoid overlapping menu bar icons), point at the compact desktop badge or open menu bar space — or switch to <strong>Always On</strong>.</li>
                   </ul>
+                </div>
+
+                <div className="card p-5">
+                  <h4 className="font-display font-semibold mb-2">{windowReopenFAQ.q}</h4>
+                  <p className="text-[var(--foreground-muted)] text-sm">
+                    {windowReopenFAQ.a}
+                  </p>
                 </div>
 
                 <div className="card p-5">

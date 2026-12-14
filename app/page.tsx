@@ -16,6 +16,7 @@ import {
 import { HeroPlayground } from "./HeroPlayground";
 import { CursorGlow, GitHubMark, Navigation, SiteFooter } from "./components/SiteChrome";
 import { HomebrewCommand } from "./components/HomebrewCommand";
+import { windowReopenFAQ } from "@/lib/faq";
 import { GITHUB_REPO_URL } from "@/lib/links";
 import { FaqAccordionList } from "./components/FaqExpandAll";
 import {
@@ -300,7 +301,7 @@ function DownloadBand() {
 }
 
 // ============================================
-// CHAPTER 7: FOCUSED FAQ (Top 6 upfront + 10 expandable & Cmd+F searchable)
+// CHAPTER 7: FOCUSED FAQ (Top 6 upfront, more expandable & Cmd+F searchable)
 // ============================================
 const PRIMARY_FAQS: Array<{ q: string; a: string }> = [
   {
@@ -350,6 +351,7 @@ const SECONDARY_FAQS: Array<{ q: string; a: string }> = [
     q: "Why did my desktops change their order?",
     a: "macOS reorders Spaces by default based on recent use. Each Space keeps its Rapto mode and layout wherever macOS moves it. To lock a fixed order, turn off “Automatically rearrange Spaces based on most recent use” in System Settings → Desktop & Dock → Mission Control.",
   },
+  windowReopenFAQ,
   {
     q: "What’s the difference between Manual, Auto-tiling, Drag to Snap, and None?",
     a: "In Manual mode you pick a fixed grid for the desktop: windows stay in slots, extras group automatically, and a group indicator lets you switch between them. In Auto-tiling, Rapto switches layouts on its own as windows open and close (up to your max tiled window limit, grouping extras). Drag to Snap lets you snap dragged windows to edges, the top layout bar, or a layout, and drop in one zone to group. None leaves that specific Space or monitor unmanaged.",

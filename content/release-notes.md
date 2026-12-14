@@ -1,15 +1,25 @@
 # Release Notes
 
+## Version 6.12
+
+### New
+-
+
+### Improvements
+-
+
+### Fixes
+-
+
+---
+
 ## Version 6.11
 
 ### New
-- 
-
-### Improvements
-- 
+- You can now send a window to another desktop without switching to it. Rapto keeps the previous method as a fallback in case a future macOS update blocks direct moves.
 
 ### Fixes
-- 
+- In Auto Tiling, windows in a group now keep their order when you restore one from the Dock.
 
 ---
 
