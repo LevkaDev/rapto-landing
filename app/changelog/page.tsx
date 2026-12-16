@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/changelog" },
 };
 
-const sectionIcons: Record<string, typeof Sparkles> = {
-  New: Sparkles,
-  Improvements: Zap,
-  Fixes: Wrench,
-};
+function getSectionIcon(title: string) {
+  if (title === "Fixes" || title.startsWith("Fixes:")) return Wrench;
+  if (title === "Improvements" || title.startsWith("Improvements:")) return Zap;
+  return Sparkles;
+}
 
 function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
@@ -92,7 +92,7 @@ export default function ChangelogPage() {
               </div>
               <div className="card p-6 space-y-5">
                 {note.sections.map((section) => {
-                  const Icon = sectionIcons[section.title] ?? Sparkles;
+                  const Icon = getSectionIcon(section.title);
                   return (
                     <div key={section.title}>
                       <h3 className="flex items-center gap-2 font-semibold mb-2">

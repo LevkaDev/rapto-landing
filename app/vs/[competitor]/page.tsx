@@ -177,7 +177,7 @@ export default async function CompetitorComparisonPage({
                 Side-by-side feature comparison
               </h2>
               <span className="text-xs font-mono text-[var(--foreground-muted)]">
-                Updated for Rapto 6.9
+                Updated for Rapto 6.12
               </span>
             </div>
 

@@ -120,7 +120,7 @@ function TableOfContents() {
     { id: "modes", title: "Operating Modes", icon: Zap },
     { id: "desktops-bar", title: "Desktops Bar", icon: PanelTop },
     { id: "keyboard", title: "Keyboard Shortcuts", icon: Keyboard },
-    { id: "templates", title: "Layout Templates", icon: Grid3X3 },
+    { id: "templates", title: "Layouts", icon: Grid3X3 },
     { id: "features", title: "Features", icon: LayoutGrid },
     { id: "cli", title: "CLI & Automation", icon: Terminal },
     { id: "settings", title: "Settings", icon: Settings },
@@ -385,7 +385,7 @@ export default function DocsPage() {
             {/* Operating Modes */}
             <Section id="modes" title="Operating Modes" icon={Zap}>
               <p className="text-[var(--foreground-muted)] mb-6">
-                Rapto offers three different ways to manage your windows. You can choose a different mode for each monitor and each macOS Space.
+                Rapto offers four different ways to manage your windows. You can choose a different mode for each monitor and each macOS Space.
               </p>
 
               <div className="space-y-6">
@@ -452,6 +452,20 @@ export default function DocsPage() {
                   </p>
                   <p className="text-sm text-[var(--foreground-muted)]">
                     <strong>Best for:</strong> Users who prefer mouse-based interaction, similar to Rectangle or Magnet.
+                  </p>
+                </div>
+
+                {/* None */}
+                <div className="card p-5">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-3 h-3 rounded-full bg-white/40" />
+                    <h4 className="font-display text-lg font-semibold">None</h4>
+                  </div>
+                  <p className="text-[var(--foreground-muted)] mb-3">
+                    No tiling or window management on this desktop — ideal for design tools, video timelines, or games while other Spaces stay tiled.
+                  </p>
+                  <p className="text-sm text-[var(--foreground-muted)]">
+                    <strong>Best for:</strong> Specific desktops or displays where you want windows to float freely without affecting your other Spaces.
                   </p>
                 </div>
               </div>
@@ -535,7 +549,7 @@ export default function DocsPage() {
 
               <h3 className="font-display text-xl font-semibold mb-3 mt-8">Desktop Menu</h3>
               <p className="text-[var(--foreground-muted)] mb-6">
-                Right-click a desktop to choose its mode (Manual, Auto Tiling or Drag to Snap) and layout, open Window Flow or the layout overlay, restore the layout, pause or resume Rapto, or open Settings. On new installations, the Rapto menu bar icon is shown by default alongside the Desktops Bar (existing setups keep their prior setting). You can hide or show the icon anytime in Settings → General → Menu Bar.
+                Right-click a desktop to choose its mode (Manual, Auto Tiling, Drag to Snap or None) and layout, open Window Flow or the layout overlay, restore the layout, pause or resume Rapto, or open Settings. On new installations, the Rapto menu bar icon is shown by default alongside the Desktops Bar (existing setups keep their prior setting). You can hide or show the icon anytime in Settings → General → Menu Bar.
               </p>
               <p className="text-[var(--foreground-muted)] mb-6">
                 Right-click an app icon in the bar to get a submenu with the app&apos;s name. <strong>Always Ignore</strong> keeps Rapto away from that app&apos;s windows, and <strong>Pause Shortcuts</strong> turns off Rapto&apos;s shortcuts while the app is in front. Both take effect right away. The same submenu for the app in front is in the menu bar icon under Quick Actions.
@@ -553,7 +567,7 @@ export default function DocsPage() {
 
               <h3 className="font-display text-xl font-semibold mb-3">Multiple Monitors</h3>
               <p className="text-[var(--foreground-muted)]">
-                Each display gets its own bar with its own desktops.
+                When “Displays have separate Spaces” is on, each display gets its own bar with its own desktops. When it is off, one bar appears on your primary display.
               </p>
             </Section>
 
@@ -702,13 +716,13 @@ export default function DocsPage() {
               </InfoBox>
             </Section>
 
-            {/* Layout Templates */}
-            <Section id="templates" title="Layout Templates" icon={Grid3X3}>
+            {/* Layouts */}
+            <Section id="templates" title="Layouts" icon={Grid3X3}>
               <p className="text-[var(--foreground-muted)] mb-6">
-                Templates define how your screen is divided into zones. Rapto comes with built-in templates and lets you create your own.
+                Layouts define how your screen is divided into zones. Rapto comes with built-in layouts and lets you create your own.
               </p>
 
-              <h3 className="font-display text-xl font-semibold mb-4">Built-in Templates</h3>
+              <h3 className="font-display text-xl font-semibold mb-4">Built-in Layouts</h3>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
                 {[
                   { name: "Full", desc: "Single window fullscreen" },
@@ -720,10 +734,10 @@ export default function DocsPage() {
                   { name: "1+2 Right", desc: "Two stacked left, large right" },
                   { name: "Center Focus", desc: "Centered main window" },
                   { name: "Center Wide", desc: "Wide center with narrow side columns" },
-                ].map((template) => (
-                  <div key={template.name} className="card p-4">
-                    <h4 className="font-semibold mb-1">{template.name}</h4>
-                    <p className="text-xs text-[var(--foreground-muted)]">{template.desc}</p>
+                ].map((layout) => (
+                  <div key={layout.name} className="card p-4">
+                    <h4 className="font-semibold mb-1">{layout.name}</h4>
+                    <p className="text-xs text-[var(--foreground-muted)]">{layout.desc}</p>
                   </div>
                 ))}
               </div>
@@ -731,11 +745,11 @@ export default function DocsPage() {
                 …and 4 more, including 4 Columns, Center + Left Split, Center + Right Split and Center + Split Sides.
               </p>
 
-              <h3 className="font-display text-xl font-semibold mb-4">Creating Custom Templates</h3>
+              <h3 className="font-display text-xl font-semibold mb-4">Creating Custom Layouts</h3>
               <p className="font-semibold mb-2">Draw it in the overlay</p>
               <ol className="list-decimal list-inside space-y-2 text-[var(--foreground-muted)] mb-4">
                 <li>Open the overlay (press <Shortcut keys={["⌃", "⌥", "G"]} />)</li>
-                <li>Click the &quot;Custom&quot; button in the template picker</li>
+                <li>Click the &quot;Custom&quot; button in the layout picker</li>
                 <li>Resize or move the draft box to place a zone — edges snap to neighboring zones, screen edges, and 1/2, 1/3, and 1/4 guides (hold Option to place freely). Confirm to place it, then click + Add Zone or any empty area to add another</li>
                 <li>Click a zone you already placed to move, resize, or split it in half vertically or horizontally in one click. Double-click a zone to delete it</li>
                 <li>Or click <strong>Use Open Windows</strong> to make a zone from each window open on that display</li>
@@ -746,14 +760,14 @@ export default function DocsPage() {
               <ol className="list-decimal list-inside space-y-2 text-[var(--foreground-muted)] mb-4">
                 <li>Place and size your windows on the display the way you want them</li>
                 <li>Right-click that display&apos;s desktop in the Desktops Bar (or open the Rapto menu) and choose <strong>Create Layout from Windows</strong></li>
-                <li>Name it, or keep the suggested &quot;Layout&quot; with the date and time. Each window on that display becomes a zone, and the new layout appears in the template picker</li>
+                <li>Name it, or keep the suggested &quot;Layout&quot; with the date and time. Each window on that display becomes a zone, and the new layout appears in the layout picker</li>
               </ol>
               <p className="text-[var(--foreground-muted)] mb-4">
                 Only the places are saved, not the windows or apps. To bring back the apps themselves, use Workspaces.
               </p>
 
               <InfoBox type="info">
-                Custom templates are saved automatically and appear alongside built-in templates. You can rename or delete them from the template picker. Don&apos;t need a built-in layout? Point at it in the template picker and click <strong>Hide</strong>. Hidden layouts wait at the end of the picker, where <strong>Unhide</strong> brings them back.
+                Custom layouts are saved automatically and appear alongside built-in layouts. You can rename or delete them from the layout picker. Don&apos;t need a built-in layout? Point at it in the layout picker and click <strong>Hide</strong>. Hidden layouts wait at the end of the picker, where <strong>Unhide</strong> brings them back.
               </InfoBox>
             </Section>
 
@@ -828,7 +842,7 @@ export default function DocsPage() {
                     <h3 className="font-display text-xl font-semibold">Multi-Monitor Support</h3>
                   </div>
                   <p className="text-[var(--foreground-muted)] mb-2">
-                    Each monitor can have its own layout template and operating mode. Windows can be moved between monitors using <Shortcut keys={["⌃", "⌥", "⌘", "← / →"]} /> or by dragging.
+                    Each monitor can have its own layout and operating mode. Windows can be moved between monitors using <Shortcut keys={["⌃", "⌥", "⌘", "← / →"]} /> or by dragging.
                   </p>
                   <p className="text-[var(--foreground-muted)]">
                     Per-monitor settings are saved automatically and restored when you reconnect displays. If you change the screen resolution or the Dock&apos;s size, your windows move to their places on the new size by themselves.
@@ -937,7 +951,7 @@ export default function DocsPage() {
                     <h3 className="font-display text-xl font-semibold">Per-Space Layouts</h3>
                   </div>
                   <p className="text-[var(--foreground-muted)]">
-                    Each macOS Space can have its own layout. Switch between Spaces and Rapto remembers which template you were using. Great for separating work contexts.
+                    Each macOS Space can have its own layout. Switch between Spaces and Rapto remembers which layout you were using. Great for separating work contexts.
                   </p>
                 </div>
               </div>
@@ -1070,7 +1084,7 @@ rapto://pause?toggle=1`}</CommandExamples>
               <h3 className="font-display text-xl font-semibold mb-4">Appearance</h3>
               <ul className="space-y-2 text-[var(--foreground-muted)] mb-6">
                 <li>• <strong>Visual Style</strong> — Choose between <strong>macOS</strong> (default, native Liquid Glass across Settings, snap zones, and floating panels) and <strong>Neumorphic</strong> (Rapto&apos;s sculpted matte look across the whole app)</li>
-                <li>• <strong>Theme</strong> — System, Light or Dark for the Settings window. System follows your Mac</li>
+                <li>• <strong>Settings Window</strong> — System, Light or Dark appearance for the Settings window. System follows your Mac</li>
                 <li>• <strong>Desktops Bar Style</strong> — Dark, Glass or Plain (see <a href="#desktops-bar" style={{ color: ACCENT }}>Desktops Bar</a>)</li>
                 <li>• <strong>Highlight Active Window</strong> — Show a colored border around the focused window. The border hides while you resize a window and comes back when you let go</li>
                 <li>• <strong>Border Color</strong> — The color of the border around the focused window. The current desktop in the Desktops Bar is outlined in the same color</li>
@@ -1104,7 +1118,7 @@ rapto://pause?toggle=1`}</CommandExamples>
                     Open Rapto Settings and check window control. If you see a warning, click Open System Settings to review access.
                   </p>
                   <p className="text-[var(--foreground-muted)] text-sm mt-2">
-                    On macOS 27.3 and later, check System &amp; App Protection Override. If you chose “Choose Apps”, make sure the app you want to manage is on the list. On earlier versions, check Accessibility.
+                    On macOS 27.3 and later, check System &amp; App Protection Override. If you chose “Choose Apps”, make sure the app you want to manage is on the list (set it to “Always” for Auto Tiling) — and note that switching desktops requires “Override System Protections”. On earlier versions, check Accessibility.
                   </p>
                 </div>
 
@@ -1153,7 +1167,7 @@ rapto://pause?toggle=1`}</CommandExamples>
                 <div className="card p-5">
                   <h4 className="font-display font-semibold mb-2">The Desktops Bar doesn&apos;t appear</h4>
                   <ul className="space-y-1.5 text-[var(--foreground-muted)] text-sm">
-                    <li>• Check that <strong>Show Desktops Bar</strong> is turned on in <strong>Settings → General → Menu Bar</strong>.</li>
+                    <li>• Check that <strong>Desktops Bar</strong> is turned on in <strong>Settings → General → Menu Bar</strong>.</li>
                     <li>• On multiple displays, if the bar only appears on your primary display, check that <strong>Displays have separate Spaces</strong> is on in <strong>System Settings → Desktop &amp; Dock → Mission Control</strong> (on by default in macOS; log out and back in if you change it).</li>
                     <li>• On a MacBook with a notch, point at the notch to reveal it. On other displays in <strong>Auto-Hide</strong> (or when <strong>Automatic</strong> tucks it away to avoid overlapping menu bar icons), point at the compact desktop badge or open menu bar space — or switch to <strong>Always On</strong>.</li>
                   </ul>

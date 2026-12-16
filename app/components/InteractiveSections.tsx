@@ -691,7 +691,7 @@ const SWITCHER_WINDOWS: Array<{ app: string; title: string; icon: SwitcherApp; d
   { app: "Telegram", title: "Chats", icon: "telegram", desktop: 2 },
   { app: "Terminal", title: "~/projects", icon: "terminal", desktop: 1 },
   { app: "Visual Studio Code", title: "main.swift", icon: "vscode", desktop: 3 },
-  { app: "Notes", title: "Release 6.3", icon: "notes", desktop: 2 },
+  { app: "Notes", title: "Release notes", icon: "notes", desktop: 2 },
 ];
 
 const SWITCHER_AUTOPLAY = ["", "t", "te", "tel", "tel", "", "v", "vs", "vsc", "vsc"];

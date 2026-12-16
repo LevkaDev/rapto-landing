@@ -21,7 +21,7 @@ const WINDOWS: Array<{ id: WinId; icon: SwitcherApp; title: string; dot: string 
   { id: "code", icon: "vscode", title: "main.swift", dot: "#38BDF8" },
   { id: "safari", icon: "safari", title: "GitHub", dot: "#BFFF00" },
   { id: "terminal", icon: "terminal", title: "~/projects", dot: "#A78BFA" },
-  { id: "notes", icon: "notes", title: "Release 6.3", dot: "#FBBF24" },
+  { id: "notes", icon: "notes", title: "Release notes", dot: "#FBBF24" },
   { id: "mail", icon: "mail", title: "Inbox", dot: "#FB7185" },
 ];
 
@@ -218,12 +218,12 @@ function TerminalContent() {
       <div>
         <span style={{ color: "#A78BFA" }}>❯</span> <span className="text-white/85">swift build -c release</span>
       </div>
-      <div className="text-white/50">Compiling Rapto 6.3 (Swift)</div>
+      <div className="text-white/50">Compiling Rapto (Swift)</div>
       <div style={{ color: ACCENT }}>✓ Build complete in 2.1s</div>
       <div>
         <span style={{ color: "#A78BFA" }}>❯</span> <span className="text-white/85">rapto --version</span>
       </div>
-      <div className="text-white/55">Rapto 6.3 · macOS 26 Tahoe</div>
+      <div className="text-white/55">Rapto · macOS 26 Tahoe</div>
       <div className="flex items-center gap-[0.5em]">
         <span style={{ color: "#A78BFA" }}>❯</span>
         <span className="inline-block bg-white/75 animate-pulse" style={{ width: "0.55em", height: "1.1em" }} />
@@ -235,7 +235,7 @@ function TerminalContent() {
 const NOTES = [
   { text: "Pin custom layouts to bar", done: true },
   { text: "Snap edges in zone editor", done: true },
-  { text: "Ship Rapto 6.3", done: true },
+  { text: "Ship new release", done: true },
   { text: "Try Window Flow 3D", done: false },
   { text: "Record live Tahoe clips", done: false },
 ];
@@ -244,7 +244,7 @@ function NotesContent() {
   return (
     <div className="h-full p-[0.9em] flex flex-col gap-[0.55em] whitespace-nowrap">
       <div className="font-semibold text-white/90" style={{ fontSize: "1.1em" }}>
-        Release 6.3
+        Release notes
       </div>
       {NOTES.map((note) => (
         <div key={note.text} className="flex items-center gap-[0.55em]">
@@ -271,7 +271,7 @@ function NotesContent() {
 
 const INBOX = [
   { from: "Anna", subject: "Window Flow feels instant", unread: true },
-  { from: "Build bot", subject: "Release 6.3 notarized", unread: true },
+  { from: "Build bot", subject: "Build notarized", unread: true },
   { from: "Sam", subject: "Re: custom layouts", unread: false },
   { from: "Newsletter", subject: "This week in Swift", unread: false },
 ];
@@ -324,7 +324,7 @@ function FilesContent({ iconSize }: { iconSize: number }) {
 function ChatContent() {
   const bubbles = [
     { mine: false, text: "Notarization passed" },
-    { mine: true, text: "Shipping 6.3 today" },
+    { mine: true, text: "Shipping today" },
     { mine: false, text: "Window Flow looks crisp" },
   ];
   return (

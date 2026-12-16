@@ -159,7 +159,7 @@ export default function ComparePage() {
                 </p>
               </div>
               <span className="text-xs font-mono text-[var(--foreground-muted)]">
-                Updated for Rapto 6.9
+                Updated for Rapto 6.12
               </span>
             </div>
 

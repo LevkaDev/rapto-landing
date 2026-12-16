@@ -415,7 +415,7 @@ export const COMPETITORS: Record<CompetitorSlug, CompetitorComparison> = {
         feature: "Desktops Bar (status bar)",
         rapto: {
           label: "Built in",
-          detail: "Liquid Glass & Neumorphic themes, app icons, drag-to-Space",
+          detail: "Dark, Glass & Plain styles, app icons, drag-to-Space",
           tone: "yes",
         },
         competitor: {

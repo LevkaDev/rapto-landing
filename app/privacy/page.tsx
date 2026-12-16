@@ -60,7 +60,7 @@ export default function PrivacyPage() {
             </div>
             <h1 className="font-display text-5xl md:text-6xl font-bold">Privacy Policy</h1>
           </div>
-          <p className="text-xl text-[var(--foreground-muted)]">Last updated: November 23, 2026</p>
+          <p className="text-xl text-[var(--foreground-muted)]">Last updated: December 16, 2026</p>
         </div>
 
         {/* Content */}
