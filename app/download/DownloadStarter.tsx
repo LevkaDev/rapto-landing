@@ -16,7 +16,7 @@ const START_DELAY_MS = 800;
 const steps = [
   "Open Rapto.dmg and drag Rapto to Applications",
   "Open Rapto from Applications",
-  "Allow Accessibility when Rapto asks (Screen Recording is optional, for window previews)",
+  "Follow Rapto’s setup instructions to allow window control. Screen Recording is optional.",
 ];
 
 export default function DownloadStarter() {

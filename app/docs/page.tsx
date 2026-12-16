@@ -305,7 +305,12 @@ export default function DocsPage() {
                 <li className="flex gap-3">
                   <div className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: ACCENT }} />
                   <div>
-                    <strong>Accessibility</strong> — Allows Rapto to move and resize windows. Without this, the app cannot manage your windows.
+                    <strong>Window control</strong> lets Rapto move and resize windows. Open System Settings → Privacy &amp; Security.
+                    <ul className="mt-3 list-disc space-y-2 pl-5">
+                      <li>On macOS 27.3 and later, open System &amp; App Protection Override and add Rapto. Choose “Override System Protections” to let Rapto arrange windows across all apps and switch desktops. This gives Rapto full control of your Mac.</li>
+                      <li>If you prefer “Choose Apps”, Rapto can arrange windows only in the apps you allow and can’t switch desktops. Choose “Always” for each app you want to tile automatically.</li>
+                      <li>On earlier versions of macOS, open Accessibility and turn on Rapto.</li>
+                    </ul>
                   </div>
                 </li>
                 <li className="flex gap-3">
@@ -370,7 +375,7 @@ export default function DocsPage() {
                 After launching, you&apos;ll see the Rapto icon in your menu bar (shown by default on new installations). Click it to switch modes, pick layouts, pause Rapto, open Window Flow, or open Settings. Press <Shortcut keys={["⌃", "⌥", "G"]} /> to open the layout overlay.
               </p>
               <p className="text-[var(--foreground-muted)] mt-4">
-                During setup you grant Accessibility and choose how you like to arrange windows: Drag to Snap, Manual, or Auto-tiling. Rapto automatically tunes window limits (2 for compact laptops, 3–4 for larger displays, 5 for wide displays), single-window layouts, and layout menus to your display (tucking ultrawide layouts into an Ultrawide submenu on laptops and standard monitors).
+                During setup, allow window control and choose how you want to arrange windows with Drag to Snap, Manual, or Auto-tiling. Rapto automatically tunes window limits (2 for compact laptops, 3–4 for larger displays, 5 for wide displays), single-window layouts, and layout menus to your display (tucking ultrawide layouts into an Ultrawide submenu on laptops and standard monitors).
               </p>
               <p className="text-[var(--foreground-muted)] mt-4">
                 Before finishing, you can try your chosen mode right away with <strong>Arrange Now</strong> (and one-click <strong>Put Back</strong> to restore your windows), turn on <strong>Launch at Login</strong>, and take a short two-part mouse tour covering your mode, the Desktops Bar, and Window Flow.
@@ -502,7 +507,7 @@ export default function DocsPage() {
 
               <h3 className="font-display text-xl font-semibold mb-3 mt-8">Moving Windows Between Desktops</h3>
               <p className="text-[var(--foreground-muted)] mb-3">
-                Drag an app icon onto another desktop number to move that app&apos;s window there. You stay on the desktop you were on.
+                Drag an app icon onto another desktop number to move that app&apos;s window there. You stay on the desktop you were on. In some cases, such as when an app has several windows open, you may briefly see the other desktop even if you choose to stay on your current one.
               </p>
               <p className="text-[var(--foreground-muted)] mb-3">
                 You can also use the keyboard: <Shortcut keys={["⌃", "⌥", "⇧", "← / →"]} /> sends the active window to the previous or next desktop, and <Shortcut keys={["⌃", "⌥", "⇧", "1-9"]} /> sends it straight to that desktop (see <a href="#keyboard" style={{ color: ACCENT }}>Keyboard Shortcuts</a>). It works with desktops on the same display. If there is no such desktop, you hear a beep.
@@ -514,9 +519,6 @@ export default function DocsPage() {
                 <li>• A window that arrives on a Manual desktop for the first time takes an empty slot when there is one.</li>
                 <li>• While you drag an icon, a hint under the bar says where the window will go and what holding <Shortcut keys={["⌥"]} /> does.</li>
               </ul>
-              <p className="text-[var(--foreground-muted)] mb-6">
-                You can now move a window to another desktop without leaving your current desktop. If macOS blocks a direct move, Rapto can use the previous method. You may briefly see the other desktop.
-              </p>
 
               <h3 className="font-display text-xl font-semibold mb-3">Window Flow Button</h3>
               <p className="text-[var(--foreground-muted)] mb-6">
@@ -1099,10 +1101,10 @@ rapto://pause?toggle=1`}</CommandExamples>
                 <div className="card p-5">
                   <h4 className="font-display font-semibold mb-2">Rapto doesn&apos;t move my windows</h4>
                   <p className="text-[var(--foreground-muted)] text-sm">
-                    Make sure Accessibility permission is granted in System Settings → Privacy & Security → Accessibility. If already granted, try removing Rapto from the list and adding it again, then restart the app.
+                    Open Rapto Settings and check window control. If you see a warning, click Open System Settings to review access.
                   </p>
                   <p className="text-[var(--foreground-muted)] text-sm mt-2">
-                    If Accessibility is turned off, Rapto shows a warning at the top of Settings, in the Desktops Bar and in the menu bar menu, with a button that opens System Settings. The warning goes away by itself once the permission is on.
+                    On macOS 27.3 and later, check System &amp; App Protection Override. If you chose “Choose Apps”, make sure the app you want to manage is on the list. On earlier versions, check Accessibility.
                   </p>
                 </div>
 

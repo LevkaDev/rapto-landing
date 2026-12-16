@@ -116,7 +116,7 @@ export default function PrivacyPage() {
           <Section icon={Lock} title="Permissions">
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>
-                <strong>Accessibility</strong> lets Rapto move and resize windows.
+                <strong>Window control</strong> lets Rapto move and resize windows and switch desktops. On macOS 27.3 and later, “Override System Protections” gives Rapto full control of your Mac. macOS lists everything this permission allows, including access to photos and browsing history. Rapto does not access your photo library or browsing history. You can limit access to selected apps instead. On earlier versions of macOS, this permission is called Accessibility.
               </li>
               <li>
                 <strong>Screen Recording</strong> is optional. It lets Rapto show live previews of your windows in

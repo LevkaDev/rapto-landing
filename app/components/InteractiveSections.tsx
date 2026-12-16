@@ -476,7 +476,7 @@ function DesktopsBar() {
             transition={{ duration: 0.35, delay: 0.08 }}
             className="text-base sm:text-lg text-[var(--foreground-muted)] max-w-2xl mx-auto"
           >
-            See every Space and what&apos;s open on it. Switch in one click and drag apps across desktops without leaving the one you&apos;re on.
+            See every Space and what’s open on it. Click to switch desktops or drag an app icon to move its window.
           </motion.p>
         </motion.div>
 

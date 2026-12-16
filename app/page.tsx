@@ -177,7 +177,7 @@ function WhyRapto() {
       title: "Full desktop & Space awareness",
       points: [
         "Desktops Bar shows every Space and open app — jump instantly with zero slide animation.",
-        "Drag an app icon onto another Space (or onto +) without leaving your current desktop.",
+        "Drag an app icon onto another Space or onto + to move its window.",
         "Mix Auto-tiling on your MacBook screen with Manual custom zones on an ultrawide.",
       ],
     },
@@ -309,8 +309,8 @@ const PRIMARY_FAQS: Array<{ q: string; a: string }> = [
     a: "Yes — Rapto is open source (GPL-3.0 on GitHub at LevkaDev/Rapto), signed and notarized by Apple, and runs locally on your Mac. It never saves or uploads what is on your screen, has no servers or user accounts, and collects zero analytics or crash reports. Its only network request is Sparkle's update feed check on GitHub, which you can disable in Settings.",
   },
   {
-    q: "Why does Rapto need Accessibility permission?",
-    a: "Rapto uses macOS Accessibility APIs to move and resize windows, focus or raise them, and apply layouts. If Accessibility is turned off, Rapto shows a notice in Settings, the Desktops Bar, and the menu bar with a button that opens System Settings, and clears the warning automatically once granted.",
+    q: "Why does Rapto need window control?",
+    a: "Rapto uses this permission to move and resize windows, apply layouts and switch desktops. On macOS 27.3 and later, you can limit access to selected apps. Rapto can then arrange windows only in those apps and can’t switch desktops.",
   },
   {
     q: "Why does Rapto ask for Screen Recording permission?",
